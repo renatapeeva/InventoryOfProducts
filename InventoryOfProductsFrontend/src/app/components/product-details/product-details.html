@@ -1,0 +1,14 @@
+<h2>Product Details</h2>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="product">
+  <p><strong>Name:</strong> {{ product.name }}</p>
+  <p><strong>Description:</strong> {{ product.description }}</p>
+  <p><strong>Price:</strong> {{ product.price }} ден.</p>
+  <p><strong>Quantity:</strong> {{ product.quantityInStock }}</p>
+  <p><strong>Category:</strong> {{ product.category }}</p>
+
+  <a [routerLink]="['/products/edit', product.id]">Edit</a>
+</div>

@@ -1,0 +1,27 @@
+<div *ngIf="loading" class="status-msg">
+  <div class="spinner"></div> Loading inventory...
+</div>
+
+<div *ngIf="!loading && products.length === 0" class="status-msg">
+  <p>No products available in the warehouse.</p>
+</div>
+
+<div *ngIf="!loading && products.length > 0" class="product-container">
+  <div *ngFor="let p of products" class="product-card">
+    <div class="card-header">
+      <h3>{{ p.name }}</h3>
+      <span class="category-tag">{{ p.category }}</span>
+    </div>
+    <p class="description">{{ p.description }}</p>
+    <div class="stats">
+      <p><strong>Price:</strong> {{ p.price }} ден.</p>
+      <p><strong>In Stock:</strong> {{ p.quantityInStock }}</p>
+    </div>
+
+    <div class="buttons">
+      <a [routerLink]="['/products', p.id]" class="btn-details">Details</a>
+      <a [routerLink]="['/products/edit', p.id]" class="btn-edit">Edit</a>
+      <button (click)="deleteProduct(p.id!)" class="btn-delete">Delete</button>
+    </div>
+  </div>
+</div>

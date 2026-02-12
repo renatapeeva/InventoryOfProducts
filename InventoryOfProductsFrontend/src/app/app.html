@@ -1,0 +1,22 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo-section">
+      <span class="logo-icon">📦</span>
+      <h1>Inventory Manager</h1>
+    </div>
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+      <a routerLink="/products/new" routerLinkActive="active">Add Product</a>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrapper">
+  <div class="container">
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <p>&copy; 2026 Inventory Management System | Renata Peeva</p>
+</footer>
